@@ -13,7 +13,7 @@
 А для начала приведём два примера.
 
 *Пример 1*. Получение идентификатора пользователя по введенным логину и паролю "дедовским" способом:
-```php
+```
 $login  = mysql_real_escape_string($_POST['login']);
 $passwd = mysql_real_escape_string($_POST['password']);
 $query  = 'SELECT `user_id` FROM `users` WHERE `login`="'.$login.'" AND `password`=md5("'.$password.'")';
@@ -27,10 +27,10 @@ $userId = $result[[0|0]];
 ```
 
 *Пример 2*. Тоже самое с помощью goDB:
-```php
+```
 $pattern = 'SELECT `user_id` FROM `users` WHERE `login`=? AND `password`=md5(?)';
 $data    = array($_POST['login'], $_POST['password']);
-$userId = $db->query($pattern, $data, 'el');
+$userId  = $db->query($pattern, $data, 'el');
 if (!$userId) {
     echo 'User not found';
 }
