@@ -1,6 +1,6 @@
 # go\DB: библиотека для работы с базами данных из PHP
 
-http://img-fotki.yandex.ru/get/5801/go-ns.0/0_500ae_e4ea1806_orig.png
+![logo](http://img-fotki.yandex.ru/get/5801/go-ns.0/0_500ae_e4ea1806_orig.png)
 
 go\DB 2 является продолжательницей дела goDB 1.x, которая [живёт здесь](http://pyha.ru/go/godb/).
 Новая версия основана на тех же принципах, что и 1.x, но не является совместимой с ней.
