@@ -27,7 +27,7 @@
 
 Самый простой:
 ```
-require_once('goDB/autoload.php'); // укажите нужный путь до goDB
+require_once('goDB/autoload.php'); // path to goDB
 \go\DB\autoloadRegister();
 ```
 Библиотека готова к работе.

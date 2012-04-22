@@ -2,13 +2,13 @@
 
 Для выполнения запроса к базе данных используется метод `query()`.
 Его общий формат следующий:
-```
+```php
 Result DB::query(string $pattern [[array $data [, string $fetch = null [, string $prefix = null|,]])
 ```
 
 В следующем примере получаем электронный адрес пользователя по его заранее известным логину и паролю:
 
-```
+```php
 $db = go\DB\DB::create($params, 'mysql');
 
 $login    = 'vasa';
@@ -26,7 +26,7 @@ $email = $db->query('SELECT `email` FROM `users` WHERE `login`=? AND `password`=
 ## Шаблон запроса и входные данные
 
 Аргумент `$pattern`, это шаблон запроса.
-В нашем случае, это ```SELECT `email` FROM `users` WHERE `login`=? AND `password`=?```.
+В нашем случае, это `SELECT `email` FROM `users` WHERE `login`=? AND `password`=?`.
 
 Входные данные, это данные, которые в нужном порядке вставляются в шаблон.
 В нашем случае, это `array($login, $password)` - логин и пароль.
@@ -100,9 +100,9 @@ $db->query('SELECT * FORM `table`');
 try {
     $db->query($pattern, $data);
 } catch (go\DB\Exceptions\Query $e) {
-    echo 'Запрос: '.$e->getQuery()."\n";
-    echo 'Ошибка: '.$e->getError()."\n";
-    echo 'Код ошибки: '.$e->getErrorCode()."\n";
+    echo 'Query: '.$e->getQuery()."\n";
+    echo 'Error: '.$e->getError()."\n";
+    echo 'Error code: '.$e->getErrorCode()."\n";
 }
 ```
 
