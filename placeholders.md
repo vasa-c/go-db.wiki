@@ -8,13 +8,13 @@
 
 Плейсхолдеры для удобства имеют, как краткий, так и полный формат.
 
-<table border="1"><tr><td></td><td>Плейсхолдеры для вставки данных</td></tr>
+<table border="1"><tr><td></td><td><b>Плейсхолдеры для вставки данных</b></td></tr>
 <tr valign="top"><td>
 ?<br />
 ?string<br />
 ?scalar
 </td><td>
-<b>Вставка скалярного (строкового) значения</b>
+<i>Вставка скалярного (строкового) значения</i>
 
 Данные вставляются, как обычные строки.
 
@@ -24,10 +24,7 @@ $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
 $data    = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
-Выполняется запрос
-```sql
-INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");
-```
+Выполняется запрос `INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");`
 
 Как видим, данные заключены в кавычки, а спецсимволы проэкранированы.
 Нет надобности предварительно пропускать данные через mysql_real_escape_string(), библиотека сделает всё сама.
