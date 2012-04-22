@@ -4,25 +4,25 @@
 Это удобно, когда нам нужно сформировать запрос из разрозненных данных.
 А когда это нужно сделать на основе уже готовой структуры, уже не так удобно.
 
-```
+```php
 $struct = array(
-    'name'    => 'Вася',
+    'name'    => 'Vasya',
     'tmp'     => 'tmp',
-    'surname' => 'Пупкин',
+    'surname' => 'Pupkin',
     'id'      => 10,
 );
 $pattern = 'UPDATE `users` SET `name`=?, `surname`=? WHERE `user_id`=?i';
-$data    = array($struct[['name'|'name']], $struct[['surname'|'surname']], $struct[['id'|'id']]);
+$data    = array($struct['name'], $struct[surname'], $struct['id']);
 $db->query($pattern, $data);
 ```
 
 Для этого есть особый формат плейсхолдеров — именованные.
 
-```
+```php
 $struct = array(
-    'name'    => 'Вася',
+    'name'    => 'Vasya',
     'tmp'     => 'tmp',
-    'surname' => 'Пупкин',
+    'surname' => 'Pupkin',
     'id'      => 10,
 );
 $pattern = 'UPDATE `users` SET `name`=?:name, `surname`=?:surname WHERE `user_id`=?i:id';
@@ -31,9 +31,9 @@ $db->query($pattern, $struct);
 
 `?:name` — плейсхолдер для вставки элемента массива с ключом name.
 
-Вставлять один и тот же элемент можно сколько угодно раз: ````name`=?:name, `surname`=?:name```.
+Вставлять один и тот же элемент можно сколько угодно раз: `name=?:name, surname=?:name`.
 
-Указание типа плейсхолдера с именем и модификаторами, уживаются следующим образом: `?:name, ?set:name, ?query:name;, ?lin:name, ?list-int:name` и т.д.
+Указание типа плейсхолдера с именем и модификаторами, уживаются следующим образом: `?:name`, `?set:name`, `?query:name;`, `?lin:name`, `?list-int:name` и т.д.
 
 При указании несуществующего ключа [[генерируется исключение|Exceptions_DataNamed]].
 
