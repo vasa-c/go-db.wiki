@@ -11,9 +11,9 @@
 
 Раздобыть исходные коды библиотеки, можно двумя способами.
 
-Скачать последнюю стабильную версию из раздела [Download](http://code.google.com/p/go-db/downloads/list).
+Скачать последнюю версию из раздела [Tags](https://github.com/vasa-c/go-db/tags).
 
-Либо склонировать себе Mercurial-репозиторий, [как описано здесь](http://code.google.com/p/go-db/source/checkout).
+Либо склонировать себе git-репу: `git clone https://github.com/vasa-c/go-db.git`.
 
 ## Подключение go\DB
 
