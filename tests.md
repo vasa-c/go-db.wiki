@@ -4,7 +4,7 @@
 
 Тесты лежат в папке `Tests`.
 
-```
+```console
 $~/DB/Tests$ phpunit --colors .
 PHPUnit 3.5.0 by Sebastian Bergmann.
 
@@ -23,7 +23,7 @@ OK (207 tests, 455 assertions)
 В тестах конкретных адаптеров производится несколько дополнительных проверок для полного успокоения.
 Чтобы эти тесты работали, следует указать параметры подключения к конкретным базам в каталоге `Tests/_config`.
 Например, файл `mysql.php`:
-```
+```php
 return array(
     'host'     => 'localhost',
     'username' => 'test',
