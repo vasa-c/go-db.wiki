@@ -125,7 +125,7 @@ $db = go\DB\DB::create($params);
 $user = $db('SELECT * FROM `users`', null, 'row');
 ```
 
-## makeQuery()
+## `makeQuery()`
 
 ```php
 string makeQuery(string $pattern, array $data [[string $prefix|,]])
@@ -133,7 +133,7 @@ string makeQuery(string $pattern, array $data [[string $prefix|,]])
 
 Данный метод позволяет сформировать запрос на основании шаблона и данных без его выполнения.
 
-## plainQuery()
+## `plainQuery()`
 
 ```php
 Result plainQuery(string $query [[string $fetch|,]])

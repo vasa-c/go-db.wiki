@@ -8,94 +8,94 @@
 
 Плейсхолдеры для удобства имеют, как краткий, так и полный формат.
 
-<table border="1"><tr><td></td><td>*Плейсхолдеры для вставки данных*</td></tr>
+<table border="1"><tr><td></td><td>Плейсхолдеры для вставки данных</td></tr>
 <tr valign="top"><td>
-*?*<br />
-*?string*<br />
-*?scalar*
+?<br />
+?string<br />
+?scalar
 </td><td>
-_Вставка скалярного (строкового) значения_
+<b>Вставка скалярного (строкового) значения</b>
 
 Данные вставляются, как обычные строки.
 
 В результате выполнения кода
-```
+```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
-$data    = array('Строка с "кавычками"', 25, false);
+$data    = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
 Выполняется запрос
-```
-INSERT INTO `table` VALUES ("Строка с \"кавычками\"", "25", "");
+```sql
+INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");
 ```
 
 Как видим, данные заключены в кавычки, а спецсимволы проэкранированы.
 Нет надобности предварительно пропускать данные через mysql_real_escape_string(), библиотека сделает всё сама.
 
 И абсолютно тоже самое, но с использованием полного формата плейсхолдера:
-```
+```php
 $pattern = 'INSERT INTO `table` VALUES (?string, ?scalar, ?)';
-$data    = array('Строка с "кавычками"', 25, false);
+$data    = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
 </td></tr>
 <tr valign="top"><td>
-*?l*<br />
-*?list*
+?l<br />
+?list
 </td><td>
-_Вставка списка значений_
+<i>Вставка списка значений</i>
 
 В качестве списка используется массив.
 Все его значения вставляются через запятую и каждое обрабатывается, как строка в предыдущем примере.
 
-```
+```php
 $table   = 'table';
-$list    = array('раз', 'два', 'три');
+$list    = array('one', 'two', 'three');
 $pattern = 'INSERT INTO ?table VALUES (?list)';
 $data    = array($table, $list);
 $db->query($pattern, $data);
 ```
 В результате будет выполнен запрос:
-```
-INSERT INTO `table` VALUES ("раз", "два", "три")
+```sql
+INSERT INTO `table` VALUES ("one", "two", "three")
 ```
 </td></tr>
 <tr valign="top"><td>
-*?s*<br />
-*?set*
+?s<br />
+?set
 </td><td>
-_Вставка раздела `SET`_
+<i>Вставка раздела `SET`</i>
 
 В качестве входного данного используется ассоциативный массив, где под ключами подразумеваются столбцы таблицы, а под элементами - значения столбцов.
 
-```
+```php
 $set = array(
-    'a' => 'Это А',
-    'b' => 'А это Бэ',
+    'a' => 'This is A',
+    'b' => 'Аnd this is B',
     'c' => 25,
 );
 $pattern = 'UPDATE `table` SET ?set WHERE `name`=?';
-$data    = array($set, 'имя');
+$data    = array($set, 'Vasya');
 $db->query($pattern, $data);
 ```
 В результате будет выполнен запрос:
-```
-UPDATE `table` SET `a`="Это А", `b`="А это Бэ", `c`="25" WHERE `name`="имя"
+```sql
+UPDATE `table` SET `a`="This is A", `b`="And this is B", `c`="25" WHERE `name`="Vasya"
 ```
 
 Имена столбцов в примере заключаются в апострофы в стиле `mysql`.
 При использовании другого адаптера (например, `sqlite`), будет использоваться синтаксис принятый в данной СУБД.
 </td></tr>
 <tr valign="top"><td>
-*?v*<br />
-*?values*
+?v<br />
+?values
 </td><td>
-_Вставка значений во множественный INSERT (MySQL)_
+<i>Вставка значений во множественный INSERT (MySQL)</i>
 
 В качестве данного используется двумерный порядковый массив.
 Элементы соответствуют строкам и каждый из них является массивом значений столбцов.
 
-```
+```php
 $values = array(
     array(1, 2, 3),
     array(4, 5, 6),
@@ -106,11 +106,11 @@ $data    = array($values);
 $db->query($pattern, $data);
 ```
 Будет выполнен запрос:
-```
+```sql
 INSERT INTO `table` (`a`,`b`,`c`) VALUES ("1", "2", "3"), ("4", "5", "6"), ("7", "8", "9")
 ```
 </td></tr>
-<tr><td></td><td>*Другие плейсхолдеры*</td></tr>
+<tr><td></td><td><b>Другие плейсхолдеры</b></td></tr>
 <tr valign="top"><td>
 *?t*<br />
 *?table*
