@@ -28,7 +28,9 @@ $userId = $result[[0|0]];
 
 *Пример 2*. Тоже самое с помощью goDB:
 ```php
-$userId = $db->query('SELECT `user_id` FROM `users` WHERE `login`=? AND `password`=md5(?)', array($_POST['login'], $_POST['password'])), 'el');
+$pattern = 'SELECT `user_id` FROM `users` WHERE `login`=? AND `password`=md5(?)';
+$data    = array($_POST['login'], $_POST['password']);
+$userId = $db->query($pattern, $data, 'el');
 if (!$userId) {
     echo 'User not found';
 }
