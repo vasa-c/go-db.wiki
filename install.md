@@ -41,7 +41,7 @@ require_once('goDB/autoload.php'); // укажите нужный путь до 
 ```
 require_once('goDB/autoload.php');
 
-// ...
+// some code ...
 
 function __autoload($classname) {
     if (\strpos($classname, 'go\DB\\') === 0) {

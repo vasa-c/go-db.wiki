@@ -13,13 +13,13 @@
 А для начала приведём два примера.
 
 *Пример 1*. Получение идентификатора пользователя по введенным логину и паролю "дедовским" способом:
-```
+```php
 $login  = mysql_real_escape_string($_POST[['login'|'login']]);
 $passwd = mysql_real_escape_string($_POST[['password'|'password']]);
 $query  = 'SELECT `user_id` FROM `users` WHERE `login`="'.$login.'" AND `password`=md5("'.$password.'")';
 $result = mysql_query($query) or die($query.' - '.mysql_errno().' - '.mysql_error());
 if (mysql_num_rows($result) == 0) {
-    echo 'Мы вас не знаем';
+    echo 'User not found';
     exit();
 }
 $result = mysql_fetch_row($result);
@@ -27,10 +27,10 @@ $userId = $result[[0|0]];
 ```
 
 *Пример 2*. Тоже самое с помощью goDB:
-```
-$userId = $db->query('SELECT `user_id` FROM `users` WHERE `login`=? AND `password`=md5(?)', array($_POST[['login'|'login']], $_POST[['password'|'password']]), 'el');
+```php
+$userId = $db->query('SELECT `user_id` FROM `users` WHERE `login`=? AND `password`=md5(?)', array($_POST[['login'|'login']], $_POST[['password'|'password']])), 'el');
 if (!$userId) {
-    echo 'Мы с вами не знакомы';
+    echo 'User not found';
 }
 ```
 

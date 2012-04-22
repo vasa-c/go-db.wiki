@@ -33,7 +33,7 @@ $email = $db->query('SELECT `email` FROM `users` WHERE `login`=? AND `password`=
 
 На основании шаблона и входных данных генерируется сам SQL-запрос.
 У нас это будет:
-```
+```sql
 SELECT `email` FROM `users` WHERE `login`="vasa" AND `password`="qwerty"
 ```
 
@@ -50,27 +50,27 @@ SELECT `email` FROM `users` WHERE `login`="vasa" AND `password`="qwerty"
 Указанный нами формат результата `el` возвращает одно значение: первый столбец, первой строки выборки.
 Или `NULL`, если выборка пуста - в нашем случае, это означает, что такого пользователя нет.
 
-```
-$email = $db->query(...);
+```php
+$email = $db->query(...)->el();
 if ($email) {
-    echo 'Мыло нашего пользователя: '.$email;
+    echo 'User e-mail: '.$email;
 } else {
-    echo 'Такого пользователя нет';
+    echo 'User not found';
 }
 ```
 
 Если не указывать `$fetch`, `query()` вернёт объект с интерфейсом `go\DB\Result`, из которого уже можно получить результат.
 Следующие три варианта эквивалентны.
 
-```
+```php
 $email = $db->query($pattern, $data, 'el');
 ```
 
-```
+```php
 $email = $db->query($pattern, $data)->el();
 ```
 
-```
+```php
 $result = $db->query($pattern, $data);
 $email = $result->el();
 ```
@@ -88,7 +88,7 @@ $email = $result->el();
 При запросе могут быть выброшены следующие исключения.
 
 [[Query|Exceptions_Query]] - ошибка в запросе.
-```
+```php
 $db->query('SELECT * FORM `table`');
 // go\DB\Exceptions\Query: Error SQL "SELECT * FORM `table`";
 // error="You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version
@@ -96,7 +96,7 @@ $db->query('SELECT * FORM `table`');
 ```
 
 Инофрмацию об ошибке можно получить из объекта исключения:
-```
+```php
 try {
     $db->query($pattern, $data);
 } catch (go\DB\Exceptions\Query $e) {
@@ -119,7 +119,7 @@ try {
 
 `go\DB\DB::__invoke` имеет тот же формат, что и `query()` и просто делегирует ему вызов.
 Выполнять запросы можно через вызов объекта:
-```
+```php
 $db = go\DB\DB::create($params);
 
 $user = $db('SELECT * FROM `users`', null, 'row');
@@ -127,13 +127,17 @@ $user = $db('SELECT * FROM `users`', null, 'row');
 
 ## makeQuery()
 
-```string makeQuery(string $pattern, array $data [[string $prefix|,]])```
+```php
+string makeQuery(string $pattern, array $data [[string $prefix|,]])
+```
 
 Данный метод позволяет сформировать запрос на основании шаблона и данных без его выполнения.
 
 ## plainQuery()
 
-```Result plainQuery(string $query [[string $fetch|,]])```
+```php
+Result plainQuery(string $query [[string $fetch|,]])
+```
 
 Если запрос уже сформирован, его можно выполнить напрямую через `plainQuery`.
 От `query` отличается тем, что вместо шаблона и данных на вход подаётся уже готовый SQL-запрос.
