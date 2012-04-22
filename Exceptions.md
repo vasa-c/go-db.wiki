@@ -7,7 +7,7 @@
 Классы исключений go\DB располагаются в пространстве имён `go\DB\Exceptions`.
 Ниже приведена их иерархия и даны ссылки на подробное описание каждого класса.
 
-[http://img-fotki.yandex.ru/get/6002/go-ns.0/0_4cdd8_206da94c_L.png](http://img-fotki.yandex.ru/get/6002/go-ns.0/0_4cdd8_206da94c_orig)
+<a href="http://img-fotki.yandex.ru/get/6002/go-ns.0/0_4cdd8_206da94c_orig"><img src="http://img-fotki.yandex.ru/get/6002/go-ns.0/0_4cdd8_206da94c_L.png" /alt="Exceptions"></a>
 
  * [[Exception|Exceptions_Exception]] - исключения при работе с библиотекой.
     * [[Logic|Exceptions_Logic]] - Logic-исключения при работе с библиотекой.
