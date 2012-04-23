@@ -1,4 +1,4 @@
-# Адапетр sqlite
+# Адаптер sqlite
 
 Надстройка над php_sqlite3.
 
