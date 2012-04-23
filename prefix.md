@@ -85,7 +85,7 @@ SELECT
 FROM 
     `p_one` AS `a`
 LEFT JOIN `p_two` AS `b` ON 
-    `p_one`.`x`=`b`.y
+    `p_one`.`x`=`b`.`y`
 WHERE 
     `a`.`z`=11
 ```
