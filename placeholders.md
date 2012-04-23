@@ -87,7 +87,7 @@ UPDATE `table` SET `a`="This is A", `b`="And this is B", `c`="25" WHERE `name`="
 <code>?v</code><br />
 <code>?values</code>
 </td><td>
-<i>Вставка значений во множественный INSERT (MySQL)</i>
+<i>Вставка значений во множественный INSERT (MySQL)</i><br />
 
 В качестве данного используется двумерный порядковый массив.
 Элементы соответствуют строкам и каждый из них является массивом значений столбцов.
@@ -112,7 +112,7 @@ INSERT INTO `table` (`a`,`b`,`c`) VALUES ("1", "2", "3"), ("4", "5", "6"), ("7",
 <code>?t</code><br />
 <code>?table</code>
 </td><td>
-_Вставка имени таблицы_
+<i>Вставка имени таблицы</i><br />
 
 ```php
 define('TABLE_USERS', 'users');
@@ -135,7 +135,7 @@ SELECT * FROM `users` WHERE `user_id`="5"
 <code>?c</code><br />
 <code>?col</code>
 </td><td>
-_Вставка имени столбца_
+<i>Вставка имени столбца</i><br />
 
 ```php
 $pattern = 'SELECT ?c FROM ?t WHERE ?c=?i';
@@ -165,7 +165,7 @@ SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
 <tr valign="top"><td>
 <code>?cols</code>
 </td><td>
-_Вставка списка столбцов_
+<i>Вставка списка столбцов</i><br />
 
 Полезно, когда список нужных столбцов формируется отдельно.
 ```php
@@ -186,7 +186,7 @@ SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 <code>?e</code><br />
 <code>?escape</code>
 </td><td>
-_Вставка части строки (с экранированием спецсимволов)_
+<i>Вставка части строки (с экранированием спецсимволов)</i><br />
 
 Пример, где это может быть полезно:
 ```php
@@ -199,7 +199,7 @@ $data    = array($_GET[['search'|'search']]);
 <code>?q</code><br />
 <code>?query</code>
 </td><td>
-_Вставка части запроса_
+<i>Вставка части запроса</i><br />
 
 Используется, когда часть запроса формируется отдельно:
 ```php
