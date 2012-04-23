@@ -258,7 +258,7 @@ if ($user) {
 <td>
 Одна строка, представленная в виде объекта, чьи поля - поля записи.
 ```php
-$user = $db->query('SELECT * FROM `users` WHERE `user_id`=?i', array($_GET[['id'|'id']], 'object');
+$user = $db->query('SELECT * FROM `users` WHERE `user_id`=?i', array($_GET['id'], 'object');
 if ($user) {
     echo 'Username: '.$user->name;
 }
