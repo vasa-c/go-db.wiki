@@ -6,7 +6,7 @@
 
 Ошибка при выполнении запроса.
 
-```
+```php
 $db->query('SELECT * FORM `table`');
 // go\DB\Exceptions\Query:
 // Error SQL "SELECT * FORM `table`"; error="You have an error in your SQL syntax;
@@ -15,12 +15,12 @@ $db->query('SELECT * FORM `table`');
 
 ## Методы
 
-```
+```php
 try {
     $db->query($pattern, $data);
 } catch (go\DB\Exceptions\Query $e) {
-    echo 'SQL-запрос: '.$e->getQuery()."\n";
-    echo 'Описание ошибки: '.$e->getError()."\n";
-    echo 'Код ошибки: '.$e->getErrorCode()."\n";
+    echo 'SQL-query: '.$e->getQuery()."\n";
+    echo 'Error description: '.$e->getError()."\n";
+    echo 'Error code: '.$e->getErrorCode()."\n";
 }
 ```
