@@ -109,7 +109,7 @@ array(
     ),
 );
 ```
-а `assoc:age` следующий:
+а "assoc:age" следующий:
 ```php
 array(
     25 => array(
@@ -128,19 +128,19 @@ array(
 </td></tr>
 <tr valign="top">
 <td>
-*numerics*<br />
-*numerics:{$key}*
+<code>numerics</code><br />
+<code>numerics:{$key}</code>
 </td><td>
 Аналогичный формат, только запись представляется не ассоциативным массивом, а порядковым.<br />
-Подобно перебору с `mysql_fetch_row()`.
+Подобно перебору с <code>mysql_fetch_row()<code>.
 </td></tr>
 <tr valign="top">
 <td>
-*objects*<br />
-*objects:{$key}*
+<code>objects</code><br />
+<code>objects:{$key}</code>
 </td><td>
-А этот формат аналогичен перебору с `mysql_fetch_object()`: каждая запись представляется объектом.
-```
+А этот формат аналогичен перебору с <code>mysql_fetch_object()</code>: каждая запись представляется объектом.
+```php
 foreach ($db->query('SELECT * FROM `users`')->objects() as $user) {
     echo 'Имя очередного пользователя: '.$user->name."\n";
 }
@@ -148,25 +148,25 @@ foreach ($db->query('SELECT * FROM `users`')->objects() as $user) {
 </td></tr>
 <tr valign="top">
 <td>
-*col*
+<code>col<code>
 </td><td>
 Выборка по одному столбцу. В результате: порядковый массив с элементами - значениями заданного столбца.
-```
+```php
 $usersIds = $db->query('SELECT `user_id` FROM `users`')->col();
-var_dump($usersIds); // список всех ID'шников
+var_dump($usersIds); // list of all IDs
 
 $tables = $db->query('SHOW TABLES');
-var_dump($tables); // список всех таблиц
+var_dump($tables); // list of all tables
 ```
 </td></tr>
 <tr valign="top">
 <td>
-*vars*
+<code>vars</code>
 </td><td>
-Выборка по двум столбцам, значение первого становится ключём, второго - элементом массива.<br />
+Выборка по двум столбцам, значение первого становится ключом, второго - элементом массива.<br />
 Пример использования.
 Допустим существует таблица "параметров пользователя":
-```
+```php
 `name`   | `value`  | `user_id`
 "age"    | "25"     | 1
 "sex"    | "male"   | 1
@@ -176,41 +176,41 @@ var_dump($tables); // список всех таблиц
 ...
 ```
 Следующий запрос выберет все параметры заданного пользователя в виде "параметр" => "значение":
-```
+```php
 $params = $db->query('SELECT `name`,`value` FROM `users` WHERE `user_id`=?i', array($userId), 'vars');
-echo 'Возраст: '.$params[['age'|'age']];
-echo 'Пол: '.$params[['sex'|'sex']];
-echo 'Статус: '.$params[['status'|'status']];
+echo 'Age: '.$params['age'];
+echo 'Sex: '.$params['sex'];
+echo 'Status: '.$params['status'];
 ```
 </td></tr>
 <tr valign="top">
 <td>
-*iassoc*<br />
-*iassoc:{$key}*<br />
-*inumerics*<br />
-*inumerics:{$key}*<br />
-*iobjects*<br />
-*iobjects:{$key}*<br />
-*icol*<br />
-*ivars*
+<code>iassoc</code><br />
+<code>iassoc:{$key}</code><br />
+<code>inumerics</code><br />
+<code>inumerics:{$key}</code><br />
+<code>iobjects</code><br />
+<code>iobjects:{$key}</code><br />
+<code>icol</code><br />
+<code>ivars</code>
 </td><td>
-Форматы, аналогичные вышеописанным, только вместо массива, возвращается объект, реализующий интерфейс `Iterator`.<br />
+Форматы, аналогичные вышеописанным, только вместо массива, возвращается объект, реализующий интерфейс <code>Iterator</code>.<br />
 То есть его можно также перебирать, как и массивы.
-```
+```php
 $users = $db->query('SELECT * FROM `users`')->iassoc();
 foreach ($users as $user) {
-    echo 'Очередной юзер:';
+    echo 'Another user:';
     var_dump($user);
 }
 ```
 Итераторы могут пригодится при выборке очень большого количества данных.
 Сначала выбирать все эти данные в массив, а потом перебирать уже его, может быть слишком накладным.
 
-*Замечание*: в текущей версии go\DB ещё не реализованы нормально unbuffered-запросы, поэтому толку от итераторов не так много.
+<em>Замечание</em>: в текущей версии goDB ещё не реализованы нормально unbuffered-запросы, поэтому толку от итераторов не так много.
 
 При переборе итераторов могут быть некоторые отличия от соответствующих массивов.
-При использовании *vars* или *assoc:{$key}* в выборке могут встречаться записи с одинаковыми ключами и в массиве останется только последняя из них.
-При использовании же итераторов, все записи пройдут через `foreach`.
+При использовании "vars" или "assoc:{$key}" в выборке могут встречаться записи с одинаковыми ключами и в массиве останется только последняя из них.
+При использовании же итераторов, все записи пройдут через <code>foreach</code>.
 </td></tr>
 <tr valign="top">
 <td></td>
