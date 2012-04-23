@@ -170,7 +170,7 @@ var_dump($tables); // list of all tables
 `name`   | `value`  | `user_id`
 "age"    | "25"     | 1
 "sex"    | "male"   | 1
-"status" | "looser" | 1
+"status" | "loser"  | 1
 "age"    | "30"     | 2
 "sex"    | "male"   | 2
 ...
@@ -293,44 +293,44 @@ if ($email) {
 </tr>
 <tr>
 <td></td>
-<td>*Другие форматы*</td>
+<td><b>Другие форматы</b></td>
 </tr>
 <tr>
-<td>*num*</td>
+<td><code>num</code></td>
 <td>Возвращает количество строк в полученной выборке.
 
 Помните, что обычно существуют лучшие способы узнать количество строк, соответствующих условию, чем выбрать их все и посчитать.
 </td>
 </tr>
 <tr>
-<td>*id*</td>
+<td><code>id</code></td>
 <td>Возвращает последний автоинкремент (или его аналог).<br />
 Используется вместе с операцией вставки.
-```
+```php
 $set = array(
-    'name'   => 'Новичок',
+    'name'   => 'Newcomer',
     'age'    => 27,
     'status' => 'new',
 );
 $userId = $db->query('INSERT INTO `users` SET ?set', array($set), 'id');
-echo 'ID вновь созданного пользователя '.$userId;
+echo 'New user ID: #'.$userId;
 ```
 </td>
 </tr>
 <tr>
-<td>*ar*</td>
+<td><code>ar</code></td>
 <td>Количество затронутых запросом столбцов.
-```
-$ar = $db->query('DELETE FROM `users` WHERE `status`=?', array('looser'), 'ar');
-echo 'Удалили '.$ar.' неудачников';
+```php
+$ar = $db->query('DELETE FROM `users` WHERE `status`=?', array('loser'), 'ar');
+echo 'Remove '.$ar.' losers';
 ```
 </td>
 </tr>
 <tr>
-<td>*cursor*</td>
+<td><code>cursor</code></td>
 <td>Возвращает внутреннее представление курсора, зависящее от адаптера.
 
-Для адаптера `mysql` (являющегося надстройкой над `php_mysqli`), это будет `mysqli_result`.
+Для адаптера <code>mysql</code> (являющегося надстройкой над <code>php_mysqli</code>), это будет <code>mysqli_result</code>.
 
 Используется для более тонкой обработки.
 </td>
