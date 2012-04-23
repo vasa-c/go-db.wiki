@@ -6,7 +6,7 @@
 
 Набор входных данных превышает количество плейсхолдеров в шаблоне.
 
-```
+```php
 $db->query('INSERT INTO `table` VALUES (?, ?, ?)', array(1, 2, 3, 4)); // Data elements (4) more than the placeholders (3)
 ```
 
