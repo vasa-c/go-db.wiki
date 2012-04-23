@@ -6,7 +6,7 @@
 
 Попытка запроса или вызова `forcedConnect()` через объект, для которого было применено жёсткое закрытие соединения.
 
-```
+```php
 $db->close();
 $db->query($pattern, $data); // Connection is closed
 ```
