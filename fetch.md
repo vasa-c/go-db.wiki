@@ -273,7 +273,7 @@ if ($user) {
 Выборка по одному значению.
 Первый столбец первой строки в выборке, или NULL, если выборка пустая
 ```php
-$email = $db->query('SELECT `email` FROM `users` WHERE `user_id`=?i', array($_GET[['id'|'id']], 'el');
+$email = $db->query('SELECT `email` FROM `users` WHERE `user_id`=?i', array($_GET['id'], 'el');
 if ($email) {
     echo 'User e-mail: '.$email;
 } else {
