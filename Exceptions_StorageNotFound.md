@@ -6,7 +6,7 @@
 
 Попытка получить из хранилища объект по имени, которого не существует.
 
-```
+```php
 $Storage = new go\DB\Storage();
 $db = $Storage->get('name'); // DB with name "name" not found in Storage
 ```
