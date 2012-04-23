@@ -67,7 +67,7 @@ foreach ($users as $user) {
 ```
 
 То есть получается примерно следующее:
-```
+```php
 array(
     0 => array(
         'user_id' => 1,
