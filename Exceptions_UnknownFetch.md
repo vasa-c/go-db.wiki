@@ -6,6 +6,6 @@
 
 Неизвестный формат представления результата.
 
-```
+```php
 $db->query('SELECT * FROM `test`', null, 'qwerty'); // Unknown fetch format "qwerty"
 ```
