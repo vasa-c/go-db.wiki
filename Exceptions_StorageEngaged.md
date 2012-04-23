@@ -6,7 +6,7 @@
 
 Попытка записать в хранилище базу под уже занятым именем.
 
-```
+```php
 $Storage = new go\DB\Storage();
 
 $Storage->set($db1, 'name');
