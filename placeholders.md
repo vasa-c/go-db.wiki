@@ -248,51 +248,51 @@ $pattern = 'SELECT * FROM `table` WHERE '.$where;
 Модификаторы позволяют изменить такое поведение.
 
 <table border="1">
-<tr valign="top"><td>*n*<br />*null*</td>
+<tr valign="top"><td><code>n</code><br /><b><code>null</code></b></td>
 <td>
-_Данное с возможным NULL-значением_
+<em>Данное с возможным NULL-значением</em><br />
 
-В случае, если данное содержит `null`, то в запрос вставляется значение `NULL`.
+В случае, если данное содержит <code>null</code>, то в запрос вставляется значение <code>NULL</code>.
 В других случаях поведение не изменяется.
 </td></tr>
-<tr valign="top"><td>*i*<br />*int*</td>
+<tr valign="top"><td><code>i</code><br /><code>int</code></td>
 <td>
-_Целочисленное значение_
+<em>Целочисленное значение</em><br />
 
-Данное приводится к `INT` и вставляется, как число.
+Данное приводится к <code>INT</code> и вставляется, как число.
 </td></tr>
-<tr valign="top"><td>*f*<br />*float*</td>
+<tr valign="top"><td><code>f</code><br /><code>float</code></td>
 <td>
-_Вещественное значение_
+<em>Вещественное значение</em><br />
 
-Данное приводится к `FLOAT` и вставляется, как число.
+Данное приводится к <code>FLOAT</code> и вставляется, как число.
 </td></tr>
-<tr valign="top"><td>*b*<br />*bool*</td>
+<tr valign="top"><td><code>b</code><br /><code>bool</code></td>
 <td>
-_Логическое значение_
+<em>Логическое значение</em><br />
 
-Данное приводится к `BOOL` и вставляется в запрос в виде, поддерживаемом данной СУБД для `BOOL`.
-Обычно это `"0"` и `"1"`.
+Данное приводится к <code>BOOL</code> и вставляется в запрос в виде, поддерживаемом данной СУБД для типа "BOOL".
+Обычно это "0" и "1".
 </td></tr>
 </table>
 
 Пример вставки без модификаторов:
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
-$data    = array('Строка', '', null);
-$db->query($pattern, $data); // INSERT INTO `table` VALUES("Строка", "", "");
+$data    = array('String', '', null);
+$db->query($pattern, $data); // INSERT INTO `table` VALUES("String", "", "");
 ```
-И с модификатором *n*:
+И с модификатором <code>n</code>:
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?n, ?n, ?n)';
-$data    = array('Строка', '', null);
-$db->query($pattern, $data); // INSERT INTO `table` VALUES("Строка", "", NULL);
+$data    = array('String', '', null);
+$db->query($pattern, $data); // INSERT INTO `table` VALUES("String", "", NULL);
 ```
 
 Модификаторы приведения к числам можно использовать для входных параметров:
 ```php
 $pattern = 'SELECT * FROM `users` WHERE `user_id`=?i';
-$data    = array($_GET[['id'|'id']]);
+$data    = array($_GET['id']);
 $user    = $db->query($pattern, $data)->row();
 ```
 На странице `/?id=15qwe` будет выполнен запрос
@@ -305,7 +305,7 @@ SELECT * FROM `users` WHERE `user_id`=15
 
 Модификаторы можно в любых комбинациях использовать друг с другом и с различными типами плейсхолдеров.
 
-Например: *`?lni`* - плейсхолдер `?l` с модификаторами `n` и `i` - список значений, которые будут приведены к `INT`, а те, которые содержат `null`, вставлены, как `NULL`:
+Например: `?lni` - плейсхолдер `?l` с модификаторами `n` и `i` - список значений, которые будут приведены к `INT`, а те, которые содержат `null`, вставлены, как `NULL`:
 ```php
 $list    = array('1qwe', 2, null, '');
 $pattern = 'INSERT INTO `table` VALUES (?lni)';
@@ -341,7 +341,7 @@ $pattern = 'SELECT * FROM {table}'; // SELECT * FROM `table`
 
 ## Регулярные и именованные плейсхолдеры
 
-Рассмотренные в этой главе плейсхолдеры называются _регулярными_ (_порядковыми_).
+Рассмотренные в этой главе плейсхолдеры можно назвать <em>регулярными</em> (<em>порядковыми</em>).
 
 На вход шаблона с регулярными плейсхолдерами подаётся порядковый массив данных, которые по порядку же вставляются в шаблон.
 
