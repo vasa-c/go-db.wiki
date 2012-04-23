@@ -10,7 +10,7 @@
 $db->query('SELECT * FORM `table`');
 // go\DB\Exceptions\Query:
 // Error SQL "SELECT * FORM `table`"; error="You have an error in your SQL syntax;
-// check the manual that corresponds to your MySQL server version for the right syntax to use near 'FORM `table`' at line 1" [[#1064|#1064]]
+// check the manual that corresponds to your MySQL server version for the right syntax to use near 'FORM `table`' at line 1" [#1064]
 ```
 
 ## Методы
