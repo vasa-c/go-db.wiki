@@ -12,7 +12,7 @@ $struct = array(
     'id'      => 10,
 );
 $pattern = 'UPDATE `users` SET `name`=?, `surname`=? WHERE `user_id`=?i';
-$data    = array($struct['name'], $struct[surname'], $struct['id']);
+$data    = array($struct['name'], $struct['surname'], $struct['id']);
 $db->query($pattern, $data);
 ```
 
