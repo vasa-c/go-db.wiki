@@ -10,9 +10,9 @@
 
 <table border="1"><tr><td></td><td><b>Плейсхолдеры для вставки данных</b></td></tr>
 <tr valign="top"><td>
-?<br />
-?string<br />
-?scalar
+<code>?</code><br />
+<code>?string</code><br />
+<code>?scalar</code>
 </td><td>
 <i>Вставка скалярного (строкового) значения</i><br />
 
@@ -37,8 +37,8 @@ $db->query($pattern, $data);
 ```
 </td></tr>
 <tr valign="top"><td>
-?l<br />
-?list
+<code>?l</code><br />
+<code>?list</code>
 </td><td>
 <i>Вставка списка значений</i>
 
@@ -58,8 +58,8 @@ INSERT INTO `table` VALUES ("one", "two", "three")
 ```
 </td></tr>
 <tr valign="top"><td>
-?s<br />
-?set
+<code>?s</code><br />
+<code>?set</code>
 </td><td>
 <i>Вставка раздела `SET`</i>
 
@@ -84,8 +84,8 @@ UPDATE `table` SET `a`="This is A", `b`="And this is B", `c`="25" WHERE `name`="
 При использовании другого адаптера (например, `sqlite`), будет использоваться синтаксис принятый в данной СУБД.
 </td></tr>
 <tr valign="top"><td>
-?v<br />
-?values
+<code>?v</code><br />
+<code>?values</code>
 </td><td>
 <i>Вставка значений во множественный INSERT (MySQL)</i>
 
@@ -109,8 +109,8 @@ INSERT INTO `table` (`a`,`b`,`c`) VALUES ("1", "2", "3"), ("4", "5", "6"), ("7",
 </td></tr>
 <tr><td></td><td><b>Другие плейсхолдеры</b></td></tr>
 <tr valign="top"><td>
-*?t*<br />
-*?table*
+<code>?t</code><br />
+<code>?table</code>
 </td><td>
 _Вставка имени таблицы_
 
@@ -132,8 +132,8 @@ SELECT * FROM `users` WHERE `user_id`="5"
 Так же подобное указание таблицы можно использовать совместно с [[префиксом таблиц|prefix]].
 </td></tr>
 <tr valign="top"><td>
-*?c*<br />
-*?col*
+<code>?c</code><br />
+<code>?col</code>
 </td><td>
 _Вставка имени столбца_
 
@@ -163,7 +163,7 @@ SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
 Использование плейсхолдеров вместо имён столбцов может быть полезно в некоторых случаях, но злоупотребление этим может привести к снижению читаемости кода.
 </td></tr>
 <tr valign="top"><td>
-*?cols*
+<code>?cols</code>
 </td><td>
 _Вставка списка столбцов_
 
@@ -183,8 +183,8 @@ SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 ```
 </td></tr>
 <tr valign="top"><td>
-*?e*<br />
-*?escape*
+<code>?e</code><br />
+<code>?escape</code>
 </td><td>
 _Вставка части строки (с экранированием спецсимволов)_
 
@@ -196,8 +196,8 @@ $data    = array($_GET[['search'|'search']]);
 Данное экранируется как и при использовании простого плейсхолдера `"?"`, но не заключается в кавычки.
 </td></tr>
 <tr valign="top"><td>
-*?q*<br />
-*?query*
+<code>?q</code><br />
+<code>?query</code>
 </td><td>
 _Вставка части запроса_
 
@@ -224,7 +224,7 @@ $pattern = 'SELECT * FROM `table` WHERE '.$where;
 </td></tr>
 <tr><td></td><td>*Дополнительно*</td></tr>
 <tr valign="top"><td>
-*??*
+<code>??</code>
 </td><td>
 Если требуется вставить знак вопроса, то можно использовать последовательность `"??"`.
 
@@ -233,9 +233,9 @@ $pattern = 'SELECT * FROM `table` WHERE '.$where;
 Если требуется формировать запрос отдельно, пользуйтесь для его выполнения методом `plainQuery()`.
 </td></tr>
 <tr valign="top"><td>
-*?;*<br />
-*?set;*<br />
-*??;*
+<code>?;</code><br />
+<code>?set;</code><br />
+<code>??;</code>
 </td><td>
 В случае возникновения неоднозначностей можно отделять плейсхолдеры от последующих символом точкой с запятой.
 </td></tr>
