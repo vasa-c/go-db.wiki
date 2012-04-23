@@ -142,7 +142,7 @@ array(
 А этот формат аналогичен перебору с <code>mysql_fetch_object()</code>: каждая запись представляется объектом.
 ```php
 foreach ($db->query('SELECT * FROM `users`')->objects() as $user) {
-    echo 'Имя очередного пользователя: '.$user->name."\n";
+    echo 'Username: '.$user->name."\n";
 }
 ```
 </td></tr>
