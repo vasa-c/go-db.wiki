@@ -24,10 +24,10 @@ $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
 $data    = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
-Выполняется запрос `INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");`
+Выполняется запрос <code>INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");</code>
 
 Как видим, данные заключены в кавычки, а спецсимволы проэкранированы.
-Нет надобности предварительно пропускать данные через mysql_real_escape_string(), библиотека сделает всё сама.
+Нет надобности предварительно пропускать данные через <code>mysql_real_escape_string()</code>, библиотека сделает всё сама.
 
 И абсолютно тоже самое, но с использованием полного формата плейсхолдера:
 ```php
