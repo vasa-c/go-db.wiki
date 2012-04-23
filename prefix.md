@@ -11,7 +11,7 @@ $sql = 'SELECT * FROM `'.PREFIX_TABLE.'_users` WHERE `user_id`='.$userId;
 $result = mysql_query($sql);
 ```
 
-go\DB предоставляет свои средства для указания префиксов.
+goDB предоставляет свои средства для указания префиксов.
 
 ## Указание префикса
 
