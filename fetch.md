@@ -56,7 +56,7 @@ $result = $db->query($pattern, $data)->assoc('num');
 <code>assoc</code><br />
 <code>assoc:{$key}</code>
 </td><td>
-Результат выборки представляется в виде массива ассоциативных массивов, что примерно соответствует перебору результата через <code>while ($row = mysql_fetch_assoc($res)</code>.
+Результат выборки представляется в виде массива ассоциативных массивов, что примерно соответствует перебору результата через <code>while ($row = mysql_fetch_assoc($res))</code>.
 ```php
 $users = $db->query('SELECT * FROM `users`')->assoc();
 echo 'Selected '.count($users).' users';
@@ -71,17 +71,17 @@ foreach ($users as $user) {
 array(
     0 => array(
         'user_id' => 1,
-        'name'    => 'Вася',
+        'name'    => 'Vasya',
         'age'     => 25,
     ),
     1 => array(
         'user_id' => 5,
-        'name'    => 'Петя',
+        'name'    => 'Petya',
         'age'     => 30,
     ),
     2 => array(
         'user_id' => 8,
-        'name'    => 'Гриша',
+        'name'    => 'Grisha',
         'age'     => 25,
     ),
 );
@@ -94,17 +94,17 @@ array(
 array(
     1 => array(
         'user_id' => 1,
-        'name'    => 'Вася',
+        'name'    => 'Vasya',
         'age'     => 25,
     ),
     5 => array(
         'user_id' => 5,
-        'name'    => 'Петя',
+        'name'    => 'Petya',
         'age'     => 30,
     ),
     8 => array(
         'user_id' => 8,
-        'name'    => 'Гриша',
+        'name'    => 'Grisha',
         'age'     => 25,
     ),
 );
@@ -114,12 +114,12 @@ array(
 array(
     25 => array(
         'user_id' => 8,
-        'name'    => 'Гриша',
+        'name'    => 'Grisha',
         'age'     => 25,
     ),
     30 => array(
         'user_id' => 5,
-        'name'    => 'Петя',
+        'name'    => 'Petya',
         'age'     => 30,
     ),
 );
