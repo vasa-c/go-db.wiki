@@ -4,7 +4,7 @@
 В этой базе могут уже быть заняты имена таблиц, которые нужны данному модулю.
 
 Использование префикса обычно выглядит так:
-```
+```php
 define('PREFIX_TABLE', 'prefix_');
 
 $sql = 'SELECT * FROM `'.PREFIX_TABLE.'_users` WHERE `user_id`='.$userId;
@@ -16,27 +16,27 @@ go\DB предоставляет свои средства для указани
 ## Указание префикса
 
 Указать префикс можно при создании объекта подключения с помощью системного параметра конфигурации `"_prefix"`:
-```
+```php
 $params = array(
     'host'     => 'localhost',
     'username' => 'test',
     'password' => 'test',
     'dbname'   => 'test',
-    '_prefix'  => '_p',
+    '_prefix'  => 'p_',
 );
 
 $db = go\DB\DB::create($params, 'mysql');
 ```
 
 Либо уже в процессе работы можно указать или изменить префикс с помощью метода `setPrefix(string)`:
-```
+```php
 $db->setPrefix($newprefix);
 ```
 
 Узнать текущий префикс можно с помощью `getPrefix()`.
 
 Также префикс можно изменить только для единственного запроса с помощью четвёртого аргумента метода `query()`:
-```
+```php
 $res = $db->query('SELECT * FROM {table}', null, null, 'single_prefix_')->assoc();
 ```
 
@@ -45,13 +45,13 @@ $res = $db->query('SELECT * FROM {table}', null, null, 'single_prefix_')->assoc(
 Понятно, что go\DB не будет производить синтаксический анализ запроса, выискивать имена таблиц и добавлять к ним префикс.
 Имена таблиц нужно указать, например, с помощью фигурных скобок:
 
-```
+```php
 $db->setPrefix('p_');
 $db->query('SELECT * FROM {table}');
 ```
 То, что находится внутри фигурных скобок считается именами таблиц и для них используется префикс.
 В итоге будет выполнен запрос:
-```
+```sql
 SELECT * FROM `p_table`
 ```
 
@@ -62,22 +62,30 @@ SELECT * FROM `p_table`
 Префикс будет использоваться и для плейсхолдера `?c` (`?col`) при вставке столбца вместе с именем таблицы.
 
 Пример:
-```
+```php
 $table = 'one';
 
 $pattern = '
-    SELECT *
-        FROM ?table AS `a`
-        LEFT JOIN {two} AS `b` ON ?c=`b`.`y`
-    WHERE `a`.`z`=?i
+    SELECT 
+        *
+    FROM 
+        ?table AS `a`
+    LEFT JOIN {two} AS `b` 
+        ON ?c=`b`.`y`
+    WHERE 
+        `a`.`z`=?i
 ';
 $data = array($table, array($table, 'x'), 11);
 $result = $db->query($pattern, $data, 'assoc', 'p_');
 ```
 Будет выполнен запрос:
-```
-SELECT *
-    FROM `p_one` AS `a`
-    LEFT JOIN `p_two` AS `b` ON `p_one`.`x`=`b`.y
-WHERE `a`.z`=11
+```sql
+SELECT 
+    *
+FROM 
+    `p_one` AS `a`
+LEFT JOIN `p_two` AS `b` ON 
+    `p_one`.`x`=`b`.y
+WHERE 
+    `a`.z`=11
 ```
