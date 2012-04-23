@@ -1,7 +1,7 @@
-# Выполнение запроса в go\DB
+# Выполнение запроса в goDB
 
 Для выполнения запроса к базе данных используется метод `query()`.
-Его общий формат следующий:
+Его общий формат:
 ```php
 Result DB::query(string $pattern [[array $data [, string $fetch = null [, string $prefix = null|,]])
 ```
@@ -26,7 +26,7 @@ $email = $db->query('SELECT `email` FROM `users` WHERE `login`=? AND `password`=
 ## Шаблон запроса и входные данные
 
 Аргумент `$pattern`, это шаблон запроса.
-В нашем случае, это `SELECT `email` FROM `users` WHERE `login`=? AND `password`=?`.
+В нашем случае, это ``SELECT `email` FROM `users` WHERE `login`=? AND `password`=?``.
 
 Входные данные, это данные, которые в нужном порядке вставляются в шаблон.
 В нашем случае, это `array($login, $password)` - логин и пароль.
@@ -44,7 +44,7 @@ SELECT `email` FROM `users` WHERE `login`="vasa" AND `password`="qwerty"
 После выполнения запроса, полученный результат следует привести в нужный нам формат.
 Это то самое, что обычно делается через `while ($row = mysql_fetch_assoc($result) {...}`.
 
-В go\DB для этого требуется только указать аргумент `$fetch` - формат представления результата.
+В goDB для этого требуется только указать аргумент `$fetch` - формат представления результата.
 
 В нашем случае мы выбираем одно значение - `email` конкретного пользователя.
 Указанный нами формат результата `el` возвращает одно значение: первый столбец, первой строки выборки.
@@ -81,7 +81,7 @@ $email = $result->el();
 
 Четвёртым аргументом метода `query()` можно указать префикс таблиц, используемый только для этого запроса.
 
-Что это такое и зачем описано в разделе [[перфикс таблиц|prefix]].
+Что это такое и зачем описано в разделе [[префикс таблиц|prefix]].
 
 ## Ошибки при запросе
 
@@ -92,7 +92,7 @@ $email = $result->el();
 $db->query('SELECT * FORM `table`');
 // go\DB\Exceptions\Query: Error SQL "SELECT * FORM `table`";
 // error="You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version
-// for the right syntax to use near 'FORM `table`' at line 1" [[#1064|#1064]]
+// for the right syntax to use near 'FORM `table`' at line 1" [#1064]
 ```
 
 Инофрмацию об ошибке можно получить из объекта исключения:
@@ -117,7 +117,7 @@ try {
 В PHP 5.3 появился магический метод [__invoke](http://www.php.net/manual/en/language.oop5.magic.php#language.oop5.magic.invoke), позволяющий обращаться к объекту, как к функции.
 Грех было бы его не использовать.
 
-`go\DB\DB::__invoke` имеет тот же формат, что и `query()` и просто делегирует ему вызов.
+`go\DB\DB::__invoke()` имеет тот же формат, что и `query()` и просто делегирует ему вызов.
 Выполнять запросы можно через вызов объекта:
 ```php
 $db = go\DB\DB::create($params);
@@ -128,7 +128,7 @@ $user = $db('SELECT * FROM `users`', null, 'row');
 ## `makeQuery()`
 
 ```php
-string makeQuery(string $pattern, array $data [[string $prefix|,]])
+string makeQuery(string $pattern, array $data [, string $prefix])
 ```
 
 Данный метод позволяет сформировать запрос на основании шаблона и данных без его выполнения.
@@ -136,7 +136,7 @@ string makeQuery(string $pattern, array $data [[string $prefix|,]])
 ## `plainQuery()`
 
 ```php
-Result plainQuery(string $query [[string $fetch|,]])
+Result plainQuery(string $query [, string $fetch])
 ```
 
 Если запрос уже сформирован, его можно выполнить напрямую через `plainQuery`.
