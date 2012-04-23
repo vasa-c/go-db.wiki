@@ -214,38 +214,38 @@ foreach ($users as $user) {
 </td></tr>
 <tr valign="top">
 <td></td>
-<td>*Выборка (SELECT) одной строки*<br />
+<td><b>Выборка (SELECT) одной строки</b><br />
 Выборка одной строки, это обычно выборка по ID.
-Все форматы данной группы возвращают первую строку выборки, если же выборка пуста - возвращают `NULL`.
+Все форматы данной группы возвращают первую строку выборки, если же выборка пуста - возвращают <code>NULL</code>.
 </td>
 </tr>
 <tr valign="top">
 <td>
-*row*
+<code>row</code>
 </td>
 <td>
 Одна строка в виде ассоциативного массива полей.
-```
-$user = $db->query('SELECT * FROM `users` WHERE `user_id`=?i', array($_GET[['id'|'id']], 'row');
+```php
+$user = $db->query('SELECT * FROM `users` WHERE `user_id`=?i', array($_GET['id'], 'row');
 if ($user) {
-    echo 'Параметры выбранного пользователя:';
+    echo 'User params:';
     print_r($user);
     /*
     array(
         'user_id' => 5,
-        'name'    => 'Вася',
+        'name'    => 'Vasya',
         'age'     => 25,
     );
     */
 } else {
-    echo 'Мы не нашли пользователя с таким ID';
+    echo 'User not found';
 }
 ```
 </td>
 </tr>
 <tr valign="top">
 <td>
-*numeric*
+<code>numeric</code>
 </td>
 <td>
 Тоже самое, только не ассоциативный, а порядковый массив полей.
@@ -253,42 +253,42 @@ if ($user) {
 </tr>
 <tr valign="top">
 <td>
-*object*
+<code>object</code>
 </td>
 <td>
 Одна строка, представленная в виде объекта, чьи поля - поля записи.
-```
+```php
 $user = $db->query('SELECT * FROM `users` WHERE `user_id`=?i', array($_GET[['id'|'id']], 'object');
 if ($user) {
-    echo 'Имя: '.$user->name;
+    echo 'Username: '.$user->name;
 }
 ```
 </td>
 </tr>
 <tr valign="top">
 <td>
-*el*
+<code>el</code>
 </td>
 <td>
 Выборка по одному значению.
 Первый столбец первой строки в выборке, или NULL, если выборка пустая
-```
+```php
 $email = $db->query('SELECT `email` FROM `users` WHERE `user_id`=?i', array($_GET[['id'|'id']], 'el');
 if ($email) {
-    echo 'E-mail указанного пользователя: '.$email;
+    echo 'User e-mail: '.$email;
 } else {
-    echo 'Не нашли ни пользователя, ни мыла его';
+    echo 'User not found';
 }
 ```
 </td>
 </tr>
 <tr valign="top">
 <td>
-*bool*
+<code>bool</code>
 </td>
 <td>
-Как *el*, только результат приводится к `TRUE/FALSE`.
-Обычно используется для выборки по столбцу с типом `BOOL`.
+Как <code>el</code>, только результат приводится к <code>TRUE/FALSE</code>.
+Обычно используется для выборки по столбцу с типом "BOOL".
 </td>
 </tr>
 <tr>
