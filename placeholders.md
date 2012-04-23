@@ -114,7 +114,7 @@ INSERT INTO `table` (`a`,`b`,`c`) VALUES ("1", "2", "3"), ("4", "5", "6"), ("7",
 </td><td>
 _Вставка имени таблицы_
 
-```
+```php
 define('TABLE_USERS', 'users');
 $userId  = 5;
 $pattern = 'SELECT * FROM ?t WHERE `user_id`=?';
@@ -122,7 +122,7 @@ $data    = array(TABLE_USERS, $userId);
 $user    = $db->query($pattern, $data)->row();
 ```
 Будет выполнен запрос:
-```
+```sql
 SELECT * FROM `users` WHERE `user_id`="5"
 ```
 
@@ -137,18 +137,18 @@ SELECT * FROM `users` WHERE `user_id`="5"
 </td><td>
 _Вставка имени столбца_
 
-```
+```php
 $pattern = 'SELECT ?c FROM ?t WHERE ?c=?i';
 $data    = array('name', 'users', 'user_id', 17);
 $user    = $db->query($pattern, $data)->row();
 ```
 Будет выполнен запрос:
-```
+```sql
 SELECT `name` FROM `users` WHERE `user_id`=17
 ```
 
 Дополнительный вариант: указание имени столбца не в виде имени, а как массив (таблица, столбец)
-```
+```php
 $pattern = 'SELECT * FROM `a` LEFT JOIN `b` ON ?c=?c';
 $col1 = array('a', 'x');
 $col2 = array('b', 'y');
@@ -156,7 +156,7 @@ $data = array($col1, $col2);
 $db->query($pattern, $data);
 ```
 Будет выполнено (а для таблиц будут учтены префиксы):
-```
+```sql
 SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
 ```
 
@@ -168,7 +168,7 @@ SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
 _Вставка списка столбцов_
 
 Полезно, когда список нужных столбцов формируется отдельно.
-```
+```php
 $cols = array('a', 'b');
 if (true) {
     $cols[] = 'c';
@@ -178,7 +178,7 @@ $data    = array($cols, 5);
 $db->query($pattern, $data);
 ```
 Будет выполнено:
-```
+```sql
 SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 ```
 </td></tr>
@@ -189,7 +189,7 @@ SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 _Вставка части строки (с экранированием спецсимволов)_
 
 Пример, где это может быть полезно:
-```
+```php
 $pattern = 'SELECT * FROM `content` WHERE `text` LIKE "%?e%"';
 $data    = array($_GET[['search'|'search']]);
 ```
@@ -202,7 +202,7 @@ $data    = array($_GET[['search'|'search']]);
 _Вставка части запроса_
 
 Используется, когда часть запроса формируется отдельно:
-```
+```php
 if ($exp) {
     $where = '`a` IS NULL';
 } else {
@@ -214,7 +214,7 @@ $db->query($pattern, $data);
 ```
 
 Это имеет отличие от следующего:
-```
+```php
 $pattern = 'SELECT * FROM `table` WHERE '.$where;
 ```
 Во втором варианте, `$where` станет частью шаблона и будет обработано вместе с ним
@@ -277,26 +277,26 @@ _Логическое значение_
 </table>
 
 Пример вставки без модификаторов:
-```
+```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
 $data    = array('Строка', '', null);
 $db->query($pattern, $data); // INSERT INTO `table` VALUES("Строка", "", "");
 ```
 И с модификатором *n*:
-```
+```php
 $pattern = 'INSERT INTO `table` VALUES (?n, ?n, ?n)';
 $data    = array('Строка', '', null);
 $db->query($pattern, $data); // INSERT INTO `table` VALUES("Строка", "", NULL);
 ```
 
 Модификаторы приведения к числам можно использовать для входных параметров:
-```
+```php
 $pattern = 'SELECT * FROM `users` WHERE `user_id`=?i';
 $data    = array($_GET[['id'|'id']]);
 $user    = $db->query($pattern, $data)->row();
 ```
 На странице `/?id=15qwe` будет выполнен запрос
-```
+```sql
 SELECT * FROM `users` WHERE `user_id`=15
 ```
 Вообще, база данных должна сама привести стоку к числу для числовых столбцов.
@@ -306,34 +306,34 @@ SELECT * FROM `users` WHERE `user_id`=15
 Модификаторы можно в любых комбинациях использовать друг с другом и с различными типами плейсхолдеров.
 
 Например: *`?lni`* - плейсхолдер `?l` с модификаторами `n` и `i` - список значений, которые будут приведены к `INT`, а те, которые содержат `null`, вставлены, как `NULL`:
-```
+```php
 $list    = array('1qwe', 2, null, '');
 $pattern = 'INSERT INTO `table` VALUES (?lni)';
 $data    = array($list);
 $db->query($pattern, $data);
 ```
 Будет выполнено:
-```
+```sql
 INSERT INTO `table` VALUES (1, 2, NULL, 0)
 ```
 
 Как видно, модификаторы также имеют краткий и полный форматы.
 Полный формат модификаторов используется с полным форматом плейсхолдеров и записываются они через дефис:
-```
-?list-null
-?set-int
-?values-null-int
-?null - тоже, что и ?string-null и ?n
-?int  - тоже, что и ?string-int и ?i
-?null-bool - тоже, что и ?string-null-bool и ?nb
-```
+
+ * `?list-null`
+ * `?set-int`
+ * `?values-null-int`
+ * `?null` - тоже, что и `?string-null` и `?n`
+ * `?int`  - тоже, что и `?string-int` и `?i`
+ * `?null-bool` - тоже, что и `?string-null-bool` и `?nb`
+
 
 Хотя использовать плейсхолдеры и модификаторы можно в любых комбинациях, модификаторы имеют смысл только для плейсхолдеров вставки данных (например, для `?query` смысла в модификаторах нет). Так же модификатор *null* можно использовать с любым другим, а вот *int* и *float* вместе уже бессмысленно.
 
 ## Вставка таблицы
 
 В запросе можно указывать имена таблиц в фигурных скобках:
-```
+```php
 $pattern = 'SELECT * FROM {table}'; // SELECT * FROM `table`
 ```
 
