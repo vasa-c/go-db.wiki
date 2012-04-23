@@ -6,7 +6,7 @@
 
 Входных данных меньше чем плейсхолдеров.
 
-```
+```php
 $db->query('INSERT INTO `table` VALUES (?, ?, ?)', array(1, 2)); // Data elements (2) less than the placeholders
 ```
 
