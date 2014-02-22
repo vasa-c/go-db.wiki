@@ -24,7 +24,7 @@ $users = $db->getTable('users');
 $users === $db->getTable('users'); // true
 ```
 
-Библиотеке никоим образом не проверяет существование таблицы:
+Библиотека никоим образом не проверяет существование таблицы:
 
 ```php
 $table = $db->getTable('nonexistent'); // ok
@@ -71,7 +71,7 @@ $table->multiInsert($sets);
 Если база данных поддерживает расширенный формат вставки (`INSERT INTO ... VALUES (..), (..), (..)`), то используется он (например, в MySQL).
 Если нет (например, SQLite) - в цикле вызывается `insert()`.
 
-Но, так как библиотека никак не определяет возможности текущего движка БД, то придётся вручную передать аргумент $imp.
+Но, так как библиотека никак не определяет возможности текущего движка БД, то придётся вручную передать аргумент `$imp`.
 `TRUE` - расширенная вставка реализована, `FALSE` - нет.
 
 ### `replace($set)`, `multiReplace($sets, $imp)`.
@@ -131,7 +131,7 @@ $table->select('a', ['id' => 5]); // SELECT `a` FROM `table` WHERE `id`=5
 $table->select(['a', 'b'], ['id' => [1, 2]]); // SELECT `a`,`b` FROM `table` WHERE `id` IN (1, 2)
 ```
 
-$order - массив: столбец => TRUE (ASC), FALSE (DESC) или имя столбца для ASC:
+`$order` - массив: столбец => `TRUE` (ASC), `FALSE` (DESC) или имя столбца для ASC:
 
 ```php
 $table->select($cols, $where, 'col'); // ... ORDER BY `col` ASC
