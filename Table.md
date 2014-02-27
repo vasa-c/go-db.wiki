@@ -121,7 +121,7 @@ $table->getCount('a'); // SELECT COUNT(`a`) ... - где a не NULL
 $table->getCount(null, ['x' => 1]); // количество строк, где `x`=1
 ```
 
-### `select($cols, $where, $order, $limit, $offset):Result`
+### `select($cols, $where, $order, $limit):Result`
 
 Все параметры не обязательны.
 
@@ -138,7 +138,12 @@ $table->select($cols, $where, 'col'); // ... ORDER BY `col` ASC
 $table->select($cols, $where, ['a' => true, 'b' => false]); // ... ORDER BY `a` ASC, `b` DESC
 ```
 
-`$limit`, `$offset`: надеюсь понятно.
+`$limit`: скаляр или массив `[$offset, $limit]`:
+
+```php
+$table->select($cols, $where, $order, 5); // ... LIMIT 0, 5
+$table->select($cols, $where, $order, [5, 10]); // ... LIMIT 5, 10
+```
 
 ### P.S.
 
