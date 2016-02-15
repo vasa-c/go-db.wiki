@@ -149,5 +149,8 @@ $table->select($cols, $where, $order, [5, 10]); // ... LIMIT 5, 10
 
 Во всех значениях null приводится к `NULL`, а не к 0 или пустой строке.
 
+### См. также
+
+[FakeTable](FakeTable).
 
 

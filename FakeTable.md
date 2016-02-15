@@ -104,4 +104,43 @@ $config = [
 
 `pk` при этом должен содержать один столбец.
 
+## Методы FakeTable
+
+Аналогичные Table:
+
+* insert(array $set): int
+* multiInsert(array $sets)
+* replace(array $set): int
+* multiReplace(array $sets)
+* update(array $set, mixed $where): int
+* select($cols, $where, $order, $limit): Result
+* delete($where): int
+* getCount($col, $where): int
+
+"Транзакции":
+
+* begin()
+* commit()
+* rollback()
+
+Информационные:
+
+* getData()
+* getLastIncrement()
+
+Логи (в логи пишутся "запросы"):
+
+* getLogs(): string[]
+* resetLogs()
+* log(string $message) - добавить свой лог
+
+Из FakeDB получить таблицы можно следующим способом:
+
+```php
+$fakeEngine = $db->getImplementation();
+
+$table = $fakeEngine->getTable('name');
+
+$allTables = $fakeEngine->getListTables();
+```
 
