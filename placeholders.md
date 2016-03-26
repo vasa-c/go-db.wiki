@@ -176,6 +176,32 @@ $db->query($pattern, $data);
 SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 ```
 
+### ORDER BY (`?o`, `?order`)
+
+Строка: имя столбца по возрастанию которого упорядочивать.
+
+```php
+$pattern = 'SELECT * FROM `table` ORDER BY ?o';
+$data = ['id'];
+$db($pattern, $data); 
+```
+
+```sql
+SELECT * FROM `table` ORDER BY `id` ASC
+```
+
+Массив: столбец => TRUE (ASC) / FALSE (DESC)
+
+```php
+$pattern = 'SELECT * FROM `table` ORDER BY ?order';
+$data = [['level' => false, 'id' => true]];
+$db($pattern, $data);
+```
+
+```sql
+SELECT * FROM `table` ORDER BY `level` DESC, `id` ASC
+```
+
 ## Другие плейсхолдеры
 
 ### `?e`, `?escape`
