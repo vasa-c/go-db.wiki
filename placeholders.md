@@ -18,7 +18,7 @@
 
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
-$data = array('string with "quotes"', 25, false);
+$data = ['string with "quotes"', 25, false];
 $db->query($pattern, $data);
 ```
 
@@ -30,7 +30,7 @@ $db->query($pattern, $data);
 И абсолютно тоже самое, но с использованием полного формата плейсхолдера:
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?string, ?scalar, ?)';
-$data    = array('string with "quotes"', 25, false);
+$data    = ['string with "quotes"', 25, false];
 $db->query($pattern, $data);
 ```
 

@@ -17,13 +17,13 @@ goDB предоставляет свои средства для указани�
 
 Указать префикс можно при создании объекта подключения с помощью системного параметра конфигурации `"_prefix"`:
 ```php
-$params = array(
-    'host'     => 'localhost',
+$params = [
+    'host' => 'localhost',
     'username' => 'test',
     'password' => 'test',
-    'dbname'   => 'test',
-    '_prefix'  => 'p_',
-);
+    'dbname' => 'test',
+    '_prefix' => 'p_',
+];
 
 $db = go\DB\DB::create($params, 'mysql');
 ```
@@ -75,7 +75,7 @@ $pattern = '
     WHERE 
         `a`.`z`=?i
 ';
-$data = array($table, array($table, 'x'), 11);
+$data = [$table, [$table, 'x'], 11];
 $result = $db->query($pattern, $data, 'assoc', 'p_');
 ```
 Будет выполнен запрос:
