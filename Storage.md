@@ -49,7 +49,7 @@ $db = $Storage->name1;
 ## Центральное хранилище
 
 Можно создать множество объектов хранилищ и хранить в них объекты баз данных.
-Но здесь мы возвращаемся к изначальному вопросу - а где нам теперь хранить эти объекты хранилищ.
+Но здесь мы возвращаемся к изначальному вопросу - а где нам теперь хранить эти объекты хранилищ?
 
 go\DB предоставляет объект центрального хранилища, доступный наподобие синглтона:
 ```php
@@ -84,18 +84,18 @@ $Storage->create($params, $name);
 Рассмотрим другой случай.
 Часто параметры баз хранятся в конфигурационных массивах наподобие следующего:
 ```php
-$config = array(
-    'db-for-data' => array(
+$config = [
+    'db-for-data' => [
         '_adapter' => 'mysql',
         'host'     => 'localhost',
         'username' => 'test',
         'password' => 'test',
         'dbname'   => 'test',
-    ),
-    'db-for-logs' => array(
+    ],
+    'db-for-logs' => [
         '_adapter' => 'sqlite',
         'filename' => '/var/log/mylog.sqlite',
-    ),
+    ],
     'db-for-users' => 'db-for-data',
 );
 ```
@@ -138,27 +138,27 @@ go\DB\Storage::setInstance($config);
 
 Для объекта хранилища определён метод `__invoke`, который выполняет запрос к центральной базе хранилища.
 ```php
-$row = $Storage('SELECT * FROM `table` WHERE `id`=?i', array($id))->row();
+$row = $Storage('SELECT * FROM `table` WHERE `id`=?i', [$id])->row();
 ```
 
 Статический метод `query()` выполняет запрос к центральной базе центрального хранилища:
 ```php
-$row = go\DB\Storage::query('SELECT * FROM `table` WHERE `id`=?i', array($id))->row();
+$row = go\DB\Storage::query('SELECT * FROM `table` WHERE `id`=?i', [$id])->row();
 ```
 Для него есть алиас:
 ```php
-$row = go\DB\query('SELECT * FROM `table` WHERE `id`=?i', array($id))->row();
+$row = go\DB\query('SELECT * FROM `table` WHERE `id`=?i', [$id])->row();
 ```
 
 _Смысл всего этого_: в большинстве случаев в приложении используется одна БД или одна БД является наиболее используемой.
 Можно сделать её центральной и не задумываясь об объектах, выполнять запросы через доступные везде функции.
 ```php
 /* At the beginning */
-$configDB = array( /* Databases config */ );
+$configDB = [ /* Databases config */ ];
 go\DB\Storage::getInstance()->create($configDB); // create main database in main storage
 
 /* Inside application code - query */
-$rowId = go\DB\query('INSERT INTO `table` VALUES (?l)', array($values), 'id');
+$rowId = go\DB\query('INSERT INTO `table` VALUES (?l)', [$values], 'id');
 ```
 
 Разница между `go\DB\query()` и `go\DB\Storage::query()` такая же, как и между `go\DB\create()` и `go\DB\DB::create()`.
