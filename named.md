@@ -5,26 +5,26 @@
 А когда это нужно сделать на основе уже готовой структуры, уже не так удобно.
 
 ```php
-$struct = array(
-    'name'    => 'Vasya',
-    'tmp'     => 'tmp',
+$struct = [
+    'name' => 'Vasya',
+    'tmp' => 'tmp',
     'surname' => 'Pupkin',
-    'id'      => 10,
-);
+    'id' => 10,
+];
 $pattern = 'UPDATE `users` SET `name`=?, `surname`=? WHERE `user_id`=?i';
-$data    = array($struct['name'], $struct['surname'], $struct['id']);
+$data = [$struct['name'], $struct['surname'], $struct['id']];
 $db->query($pattern, $data);
 ```
 
 Для этого есть особый формат плейсхолдеров — именованные.
 
 ```php
-$struct = array(
-    'name'    => 'Vasya',
-    'tmp'     => 'tmp',
+$struct = [
+    'name' => 'Vasya',
+    'tmp' => 'tmp',
     'surname' => 'Pupkin',
-    'id'      => 10,
-);
+    'id' => 10,
+];
 $pattern = 'UPDATE `users` SET `name`=?:name, `surname`=?:surname WHERE `user_id`=?i:id';
 $db->query($pattern, $struct);
 ```
