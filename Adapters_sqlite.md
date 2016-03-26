@@ -1,6 +1,6 @@
 # Адаптер sqlite
 
-Надстройка над php_sqlite3.
+Надстройка над `php_sqlite3`.
 
 ## Параметры подключения
 
@@ -12,19 +12,19 @@
   * `encryption_key` - см. [sqlite3::__construct](http://ru2.php.net/manual/pl/sqlite3.construct.php)
   * `mysql_quot` - см. ниже
 
-### Параметр mysql_quot
+### Параметр `mysql_quot`
 
 Люблю я использовать апострофы для заключения полей, как в mysql.
 Установка параметра `mysql_quot` позволяет использовать их и в шаблонах запросов для sqlite.
 
 ```
 $params = array(
-    'filename'   => ':memory:',
+    'filename' => ':memory:',
     'mysql_quot' => true,
 );
 $db = go\DB\DB::create($params, 'sqlite');
 
-$name = $db->query('SELECT `name` FROM `users` WHERE `user_id`=?i', array(5))->el();
+$name = $db->query('SELECT `name` FROM `users` WHERE `user_id`=?i', [5])->el();
 ```
 Будет выполнено:
 ```
