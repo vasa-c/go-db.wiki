@@ -39,10 +39,10 @@ Debug: query: "SHOW TABLES", duration=0.00134301185608
 
 Можно не устанавливать слушатель через `setDebug()`, а просто указать его в конфигурации:
 ```php
-$params = array(
+$params = [
     '_adapter' => 'mysql',
-    'host'     => 'localhost',
+    'host' => 'localhost',
     'username' => 'root',
-    '_debug'   => true,
-);
+    '_debug' => true,
+];
 ```
