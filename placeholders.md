@@ -6,24 +6,22 @@
 Существует несколько типов плейсхолдеров для вставки данных различной структуры.
 Ниже приведён их полный список.
 
-Плейсхолдеры для удобства имеют, как краткий, так и полный формат.
+Плейсхолдеры, для удобства, имеют, как краткий, так и полный формат.
 
-<table border="1"><tr><td></td><td><b>Плейсхолдеры для вставки данных</b></td></tr>
-<tr valign="top"><td>
-<code>?</code><br />
-<code>?string</code><br />
-<code>?scalar</code>
-</td><td>
-<i>Вставка скалярного (строкового) значения</i><br />
+## Плейсхолдеры для вставки данных
+
+### Строка (`?`, `?string`, `?scalar`)
 
 Данные вставляются, как обычные строки.
 
 В результате выполнения кода
+
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
-$data    = array('string with "quotes"', 25, false);
+$data = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
+
 Выполняется запрос <code>INSERT INTO `table` VALUES ("string with \"quotes\"", "25", "");</code>
 
 Как видим, данные заключены в кавычки, а спецсимволы проэкранированы.
@@ -35,93 +33,88 @@ $pattern = 'INSERT INTO `table` VALUES (?string, ?scalar, ?)';
 $data    = array('string with "quotes"', 25, false);
 $db->query($pattern, $data);
 ```
-</td></tr>
-<tr valign="top"><td>
-<code>?l</code><br />
-<code>?list</code>
-</td><td>
-<i>Вставка списка значений</i><br />
+
+### Список (`?l`, `?list`)
 
 В качестве списка используется массив.
 Все его значения вставляются через запятую и каждое обрабатывается, как строка в предыдущем примере.
 
 ```php
-$table   = 'table';
-$list    = array('one', 'two', 'three');
+$table = 'table';
+$list = ['one', 'two', 'three'];
+
 $pattern = 'INSERT INTO ?table VALUES (?list)';
-$data    = array($table, $list);
+$data = [$table, $list];
 $db->query($pattern, $data);
 ```
+
 В результате будет выполнен запрос:
 ```sql
 INSERT INTO `table` VALUES ("one", "two", "three")
 ```
-</td></tr>
-<tr valign="top"><td>
-<code>?s</code><br />
-<code>?set</code>
-</td><td>
-<i>Вставка раздела "SET"</i><br />
+
+### Раздел SET (`?s`, `?set`)
 
 В качестве входного данного используется ассоциативный массив, где под ключами подразумеваются столбцы таблицы, а под элементами - значения столбцов.
 
 ```php
-$set = array(
+$set = [
     'a' => 'This is A',
     'b' => 'And this is B',
     'c' => 25,
-);
+];
 $pattern = 'UPDATE `table` SET ?set WHERE `name`=?';
-$data    = array($set, 'Vasya');
+$data = [$set, 'Vasya'];
 $db->query($pattern, $data);
 ```
+
 В результате будет выполнен запрос:
+
 ```sql
 UPDATE `table` SET `a`="This is A", `b`="And this is B", `c`="25" WHERE `name`="Vasya"
 ```
 
 Имена столбцов в примере заключаются в апострофы в стиле MySQL.
-При использовании другого адаптера (например, SQLite`), будет использоваться синтаксис принятый в данной СУБД.
-</td></tr>
-<tr valign="top"><td>
-<code>?v</code><br />
-<code>?values</code>
-</td><td>
-<i>Вставка значений во множественный INSERT (MySQL)</i><br />
+При использовании другого адаптера (например, `SQLite`), будет использоваться синтаксис принятый в данной СУБД.
+
+### Множественный VALUES (`?v`, `?values`)
+
+Вставка значений во множественный INSERT (MySQL)
 
 В качестве данного используется двумерный порядковый массив.
 Элементы соответствуют строкам и каждый из них является массивом значений столбцов.
 
 ```php
-$values = array(
-    array(1, 2, 3),
-    array(4, 5, 6),
-    array(7, 8, 9),
-);
+$values = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+];
 $pattern = 'INSERT INTO `table` (`a`,`b`,`c`) VALUES ?v';
-$data    = array($values);
+$data = [$values];
 $db->query($pattern, $data);
 ```
+
 Будет выполнен запрос:
+
 ```sql
 INSERT INTO `table` (`a`,`b`,`c`) VALUES ("1", "2", "3"), ("4", "5", "6"), ("7", "8", "9")
 ```
-</td></tr>
-<tr><td></td><td><b>Другие плейсхолдеры</b></td></tr>
-<tr valign="top"><td>
-<code>?t</code><br />
-<code>?table</code>
-</td><td>
-<i>Вставка имени таблицы</i><br />
+
+## Вставка имён полей
+
+### Имя таблицы (`?t`, `?table`)
 
 ```php
 define('TABLE_USERS', 'users');
-$userId  = 5;
+$userId = 5;
 $pattern = 'SELECT * FROM ?t WHERE `user_id`=?';
-$data    = array(TABLE_USERS, $userId);
-$user    = $db->query($pattern, $data)->row();
+$data = [TABLE_USERS, $userId];
+$user = $db->query($pattern, $data)->row();
 ```
+
 Будет выполнен запрос:
+
 ```sql
 SELECT * FROM `users` WHERE `user_id`="5"
 ```
@@ -130,78 +123,80 @@ SELECT * FROM `users` WHERE `user_id`="5"
 Или имя таблицы заранее неизвестно.
 
 Так же подобное указание таблицы можно использовать совместно с [[префиксом таблиц|prefix]].
-</td></tr>
-<tr valign="top"><td>
-<code>?c</code><br />
-<code>?col</code>
-</td><td>
-<i>Вставка имени столбца</i><br />
+
+### Имя столбца (`?c`, `?col`)
 
 ```php
 $pattern = 'SELECT ?c FROM ?t WHERE ?c=?i';
-$data    = array('name', 'users', 'user_id', 17);
-$user    = $db->query($pattern, $data)->row();
+$data = ['name', 'users', 'user_id', 17];
+$user = $db->query($pattern, $data)->row();
 ```
+
 Будет выполнен запрос:
+
 ```sql
 SELECT `name` FROM `users` WHERE `user_id`=17
 ```
 
 Дополнительный вариант: указание имени столбца не в виде имени, а как массив (таблица, столбец)
+
 ```php
 $pattern = 'SELECT * FROM `a` LEFT JOIN `b` ON ?c=?c';
-$col1 = array('a', 'x');
-$col2 = array('b', 'y');
-$data = array($col1, $col2);
+$col1 = ['a', 'x'];
+$col2 = ['b', 'y'];
+$data = [$col1, $col2];
 $db->query($pattern, $data);
 ```
+
 Будет выполнено (а для таблиц будут учтены префиксы):
+
 ```sql
 SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
 ```
 
 Использование плейсхолдеров вместо имён столбцов может быть полезно в некоторых случаях, но злоупотребление этим может привести к снижению читаемости кода.
-</td></tr>
-<tr valign="top"><td>
-<code>?cols</code>
-</td><td>
-<i>Вставка списка столбцов</i><br />
+
+### Список столбцов (`?cols`)
 
 Полезно, когда список нужных столбцов формируется отдельно.
+
 ```php
-$cols = array('a', 'b');
+$cols = ['a', 'b'];
 if (true) {
     $cols[] = 'c';
 }
 $pattern = 'SELECT ?cols FROM `table` WHERE `id`=?i';
-$data    = array($cols, 5);
+$data = [$cols, 5]
 $db->query($pattern, $data);
 ```
+
 Будет выполнено:
+
 ```sql
 SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 ```
-</td></tr>
-<tr valign="top"><td>
-<code>?e</code><br />
-<code>?escape</code>
-</td><td>
-<i>Вставка части строки (с экранированием спецсимволов)</i><br />
+
+## Другие плейсхолдеры
+
+### `?e`, `?escape`
+
+Вставка части строки (с экранированием спецсимволов).
 
 Пример, где это может быть полезно:
+
 ```php
 $pattern = 'SELECT * FROM `content` WHERE `text` LIKE "%?e%"';
-$data    = array($_GET['search']);
+$data = [$_GET['search']];
 ```
+
 Данное экранируется как и при использовании простого плейсхолдера "?", но не заключается в кавычки.
-</td></tr>
-<tr valign="top"><td>
-<code>?q</code><br />
-<code>?query</code>
-</td><td>
-<i>Вставка части запроса</i><br />
+
+### `?q`, `?query`
+
+Вставка части запроса.
 
 Используется, когда часть запроса формируется отдельно:
+
 ```php
 if ($exp) {
     $where = '`a` IS NULL';
@@ -209,37 +204,33 @@ if ($exp) {
     $where = '`a` IS NOT NULL';
 }
 $pattern = 'SELECT * FROM `table` WHERE ?query';
-$data    = array($where);
+$data = [$where];
 $db->query($pattern, $data);
 ```
 
 Это имеет отличие от следующего:
+
 ```php
 $pattern = 'SELECT * FROM `table` WHERE '.$where;
 ```
+
 Во втором варианте, <code>$where</code> станет частью шаблона и будет обработано вместе с ним
 (в частности, там могут встретится знаки вопроса, которые будут расценены как плейсхолдеры).
 
-При использовании плейсхолдера, часть запроса будет вставлена без обработки.
-</td></tr>
-<tr><td></td><td><b>Дополнительно</b></td></tr>
-<tr valign="top"><td>
-<code>??</code>
-</td><td>
+При использовании плейсхолдера `?q`, часть запроса будет вставлена без обработки.
+
+### `??`
+
 Если требуется вставить знак вопроса, то можно использовать последовательность "??".
 
 Обычно при использовании шаблонов такой необходимости не должно возникнуть.
 
 Если требуется формировать запрос отдельно, пользуйтесь для его выполнения методом <code>plainQuery()</code>.
-</td></tr>
-<tr valign="top"><td>
-<code>?;</code><br />
-<code>?set;</code><br />
-<code>??;</code>
-</td><td>
+
+### Точка с запятой
+
 В случае возникновения неоднозначностей можно отделять плейсхолдеры от последующих символом точкой с запятой.
-</td></tr>
-</table>
+Например: `?;`, `?set;`, `??;`.
 
 ## Модификаторы плейсхолдеров
 
@@ -279,26 +270,32 @@ $pattern = 'SELECT * FROM `table` WHERE '.$where;
 Пример вставки без модификаторов:
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?, ?, ?)';
-$data    = array('String', '', null);
+$data = ['String', '', null];
 $db->query($pattern, $data); // INSERT INTO `table` VALUES("String", "", "");
 ```
-И с модификатором <code>n</code>:
+
+И с модификатором `n`:
+
 ```php
 $pattern = 'INSERT INTO `table` VALUES (?n, ?n, ?n)';
-$data    = array('String', '', null);
+$data = ['String', '', null];
 $db->query($pattern, $data); // INSERT INTO `table` VALUES("String", "", NULL);
 ```
 
 Модификаторы приведения к числам можно использовать для входных параметров:
+
 ```php
 $pattern = 'SELECT * FROM `users` WHERE `user_id`=?i';
-$data    = array($_GET['id']);
-$user    = $db->query($pattern, $data)->row();
+$data = [$_GET['id']];
+$user = $db->query($pattern, $data)->row();
 ```
+
 На странице `/?id=15qwe` будет выполнен запрос
+
 ```sql
 SELECT * FROM `users` WHERE `user_id`=15
 ```
+
 Вообще, база данных должна сама привести стоку к числу для числовых столбцов.
 Но, во-первых, не каждая база данных и тут могут быть нюансы.
 А во-вторых, это добавляет семантики.
@@ -306,13 +303,16 @@ SELECT * FROM `users` WHERE `user_id`=15
 Модификаторы можно в любых комбинациях использовать друг с другом и с различными типами плейсхолдеров.
 
 Например: `?lni` - плейсхолдер `?l` с модификаторами `n` и `i` - список значений, которые будут приведены к `INT`, а те, которые содержат `null`, вставлены, как `NULL`:
+
 ```php
-$list    = array('1qwe', 2, null, '');
+$list = ['1qwe', 2, null, ''];
 $pattern = 'INSERT INTO `table` VALUES (?lni)';
-$data    = array($list);
+$data = [$list];
 $db->query($pattern, $data);
 ```
+
 Будет выполнено:
+
 ```sql
 INSERT INTO `table` VALUES (1, 2, NULL, 0)
 ```
@@ -327,12 +327,12 @@ INSERT INTO `table` VALUES (1, 2, NULL, 0)
  * `?int`  - тоже, что и `?string-int` и `?i`
  * `?null-bool` - тоже, что и `?string-null-bool` и `?nb`
 
-
 Хотя использовать плейсхолдеры и модификаторы можно в любых комбинациях, модификаторы имеют смысл только для плейсхолдеров вставки данных (например, для `?query` смысла в модификаторах нет). Так же модификатор *null* можно использовать с любым другим, а вот *int* и *float* вместе уже бессмысленно.
 
 ## Вставка таблицы
 
 В запросе можно указывать имена таблиц в фигурных скобках:
+
 ```php
 $pattern = 'SELECT * FROM {table}'; // SELECT * FROM `table`
 ```
