@@ -196,6 +196,21 @@ SELECT * FROM `table` ORDER BY `level` DESC, `id` ASC
 
 ## Другие плейсхолдеры
 
+### `?w`, `?where`
+
+Условие WHERE.
+
+```php
+$pattern = 'SELECT ?c FROM `table` WHERE ?w';
+$data = ['id', ['x' => 1, 'y' => 2]];
+```
+
+```sql
+SELECT `id` FROM `table` WHERE `x`=1 AND `y`=2
+```
+
+Для подробностей см. [[формат WHERE|where]].
+
 ### `?e`, `?escape`
 
 Вставка части строки (с экранированием спецсимволов).
