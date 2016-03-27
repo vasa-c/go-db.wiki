@@ -138,21 +138,7 @@ $user = $db->query($pattern, $data)->row();
 SELECT `name` FROM `users` WHERE `user_id`=17
 ```
 
-Дополнительный вариант: указание имени столбца не в виде имени, а как массив (таблица, столбец)
-
-```php
-$pattern = 'SELECT * FROM `a` LEFT JOIN `b` ON ?c=?c';
-$col1 = ['a', 'x'];
-$col2 = ['b', 'y'];
-$data = [$col1, $col2];
-$db->query($pattern, $data);
-```
-
-Будет выполнено (а для таблиц будут учтены префиксы):
-
-```sql
-SELECT * FROM `a` LEFT JOIN `b` ON `a`.`x`=`b`.`y`
-```
+См. также [[расширенный вариант COL|cols]].
 
 Использование плейсхолдеров вместо имён столбцов может быть полезно в некоторых случаях, но злоупотребление этим может привести к снижению читаемости кода.
 
@@ -175,6 +161,8 @@ $db->query($pattern, $data);
 ```sql
 SELECT `a`,`b`,`c` FROM `table` WHERE `id`=5
 ```
+
+См. также [[расширенный вариант COLS|cols]].
 
 ### ORDER BY (`?o`, `?order`)
 

@@ -131,6 +131,10 @@ $table->select('a', ['id' => 5]); // SELECT `a` FROM `table` WHERE `id`=5
 $table->select(['a', 'b'], ['id' => [1, 2]]); // SELECT `a`,`b` FROM `table` WHERE `id` IN (1, 2)
 ```
 
+`$cols` - см. [[формат COLS|cols]].
+
+`$where` - см. [[формат WHERE|where]].
+
 `$order` - массив: столбец => `TRUE` (ASC), `FALSE` (DESC) или имя столбца для ASC:
 
 ```php
