@@ -25,6 +25,7 @@
                 * [[DataNotEnough|Exceptions_DataNotEnough]] - данных недостаточно для шаблона.
                 * [[DataMuch|Exceptions_DataMuch]] - данных больше, чем нужно шаблону.
                 * [[DataNamed|Exceptions_DataNamed]] - нет нужного именованного данного.
+                * [[DataInvalidFormat|Exceptions_DataInvalidFormat]] - неверный формат входных данных.
         * [[Fetch|Exceptions_Fetch]] - ошибка при разборе результата.
             * [[UnknownFetch|Exceptions_UnknownFetch]] - неизвестный формат представления результата.
             * [[UnexpectedFetch|Exceptions_UnexpectedFetch]] - неожиданный формат представления результата для данного типа запроса.
