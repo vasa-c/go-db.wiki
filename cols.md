@@ -49,7 +49,7 @@ SELECT `db`.`table`.`col` FROM `table`
 * `as` (string)
 * `value` (string)
 
-Обязательно должен быть `col` или `value`.
+Должно быть, как минимум одно из следующих полей: `col`, `value` или `func`.
 
 `col` - как и выше, либо непосредственно название столбца, либо массив компонентов.
 
@@ -145,6 +145,66 @@ $data = [$col];
 
 ```sql
 SELECT `value` AS `new` FROM `table`
+```
+
+#### Только `func`
+
+```php
+$col = [
+    'func' => 'NOW',
+];
+$table->update(['x' => $col]);
+```
+
+```sql
+UPDATE `table` SET `x`=NOW()
+```
+
+`value` + `func`:
+
+```php
+$col = [
+    'func' => 'COUNT',
+    'value' => 1,
+];
+$pattern = 'SELECT ?c FROM `table`';
+```
+
+```sql
+SELECT COUNT(1) FROM `table`
+```
+
+Если `value` нужны вынести за скобки, а функцию вызывать без аргументов, следует указать `col=NULL`:
+
+```php
+$col = [
+    'func' => 'NOW',
+    'col' => null,
+    'value' => 1,
+];
+$table->update(['x' => $col]);
+```
+
+```sql
+UPDATE `table` SET `x`=NOW()+1
+```
+
+#### `TRUE` - `*`
+
+Если `col=TRUE`, он заменяется на звёздочку.
+
+```php
+$col = [
+    'func' => 'COUNT',
+    'value' => 2,
+    'col' => true,
+    'as' => 'c',
+];
+$pattern = 'SELECT ?c FROM `t`';
+```
+
+```sql
+SELECT COUNT(*)+2 AS `c` FROM `t`
 ```
 
 #### Комбинация
